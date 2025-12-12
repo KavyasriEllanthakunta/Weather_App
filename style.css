@@ -1,0 +1,150 @@
+/* MAIN BACKGROUND */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: #6aa9d8;
+    overflow-x: hidden;
+    font-family: sans-serif;
+}
+
+/* CENTER CONTENT */
+.container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    margin-top: 160px;
+}
+
+/* WEATHER RESULT BOX */
+.weather-card {
+    margin: 20px auto;
+    width: 90%;
+    max-width: 350px;
+    min-height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255,255,255,0.85);
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+}
+
+/* TEXT / INPUT / BUTTON */
+h2 {
+    color: #ffffff;
+    font-size: 28px;
+}
+
+label {
+    color: #fff;
+    font-size: 18px;
+}
+
+input {
+    padding: 10px;
+    width: 250px;
+    border-radius: 6px;
+    border: none;
+    margin: 10px 0;
+}
+
+button {
+    padding: 10px 20px;
+    background: #004aad;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00357e;
+}
+
+/* CLOUDS */
+.cloud {
+    position: absolute;
+    width: 180px;
+    height: 80px;
+    border-radius: 50px;
+    filter: drop-shadow(3px 5px 5px rgba(0,0,0,0.25));
+    z-index: 1;
+}
+
+.cloud:before,
+.cloud:after {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 90px;
+    border-radius: 50%;
+    background: inherit;
+}
+
+.cloud:before { top: -40px; left: 10px; }
+.cloud:after { top: -20px; right: 15px; }
+
+/* CLOUD COLORS */
+.cloud.light { background: #7ea4ff; }
+.cloud.medium { background: #546ba3; }
+.cloud.dark { background: #253a66; }
+
+/* CLOUD POSITIONS */
+#cloud1 { top: 30px; left: 20px; }
+#cloud2 { top: 20px; right: 50px; }
+#cloud3 { bottom: 40px; right: 40px; }
+#cloud4 { bottom: 60px; left: 40px; }
+#cloud5 { top: 180px; left: 120px; }
+#cloud6 { top: 200px; right: 120px; }
+
+/* RAINDROPS */
+.drop {
+    position: absolute;
+    width: 18px;
+    height: 28px;
+    background: #a7d3ff;
+    border-radius: 50% 50% 50% 50% / 60% 60% 100% 100%;
+    transform: rotate(25deg);
+    opacity: 0.85;
+    z-index: 1;
+}
+
+.drop:nth-child(7) { top: 200px; left: 200px; }
+.drop:nth-child(8) { top: 260px; left: 260px; }
+.drop:nth-child(9) { top: 320px; left: 320px; }
+.drop:nth-child(10) { top: 200px; right: 180px; }
+.drop:nth-child(11) { top: 260px; right: 250px; }
+.drop:nth-child(12) { top: 340px; right: 300px; }
+
+/* RESPONSIVE: KEEP CLOUDS ON MOBILE */
+@media (max-width: 700px) {
+
+    .cloud {
+        transform: scale(0.7);
+        opacity: 0.9;
+    }
+
+    #cloud5, #cloud6 {
+        transform: scale(0.6);
+    }
+
+    .container {
+        margin-top: 140px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .cloud {
+        transform: scale(0.55);
+    }
+
+    #cloud1 { top: 20px; left: 10px; }
+    #cloud2 { top: 10px; right: 10px; }
+
+    .container {
+        margin-top: 160px;
+    }
+}
